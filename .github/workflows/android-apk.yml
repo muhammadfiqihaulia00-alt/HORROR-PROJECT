@@ -40,6 +40,7 @@ jobs:
           mkdir -p android/app/src/main/assets/game
           cp index.html android/app/src/main/assets/game/
           cp -R src android/app/src/main/assets/game/
+          if [ -d public ]; then cp -R public android/app/src/main/assets/game/; fi
 
       - name: Build debug APK
         working-directory: android
