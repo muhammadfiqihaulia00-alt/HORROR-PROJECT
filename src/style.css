@@ -1,0 +1,65 @@
+:root {
+  --bg-void: #111412;
+  --panel-bg: rgba(15, 19, 17, 0.96);
+  --ink: #c8d1c2;
+  --muted: #848e80;
+  --green: #274032;
+  --red: #8f352e;
+  --line: rgba(200, 209, 194, 0.22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg-void); color: var(--ink); font-family: "Courier Prime", "Courier New", monospace; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
+#game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.vignette { position: fixed; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(circle at 55% 48%, transparent 38%, rgba(8, 10, 9, 0.72) 100%); }
+.hidden { display: none !important; }
+.screen-modal { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 13, 11, 0.88); }
+.doc-card { width: min(500px, 100%); max-height: 90vh; overflow-y: auto; background: var(--panel-bg); border: 1px solid var(--line); border-left: 3px solid var(--green); padding: 22px; line-height: 1.55; font-size: 13.5px; }
+.doc-card.doc-paper { background: #1a1e1a; border-left-color: #6b7766; }
+.doc-card h1, .doc-card h2 { font-family: "Special Elite", Georgia, serif; font-weight: 400; letter-spacing: 0.06em; margin: 8px 0 12px; font-size: clamp(20px, 4vw, 26px); }
+.doc-card p { margin-bottom: 10px; }
+.doc-body { font-size: 13px; line-height: 1.6; white-space: pre-line; margin-bottom: 16px; color: #d6ded1; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; line-height: 1.6; margin-bottom: 10px; }
+.meta-line { font-family: "IBM Plex Mono", "Courier New", monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.65; }
+.stamp { display: inline-block; margin-top: 8px; padding: 2px 8px; border: 1px solid var(--red); color: #c25b52; font-family: "Special Elite", Georgia, serif; font-size: 11px; letter-spacing: 0.14em; transform: rotate(-1.5deg); }
+.check-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+.check-list label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.safety-note { margin: 12px 0 16px; padding: 9px 11px; border: 1px dashed rgba(200, 209, 194, 0.25); background: rgba(39, 64, 50, 0.16); font-size: 12px; line-height: 1.5; }
+.btn { appearance: none; background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 10px 16px; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.btn.primary { background: var(--green); border-color: rgba(200, 209, 194, 0.35); }
+.btn-stack { display: flex; flex-direction: column; gap: 8px; }
+.menu-shell { position: fixed; inset: 0; z-index: 15; display: grid; grid-template-columns: minmax(270px, 430px) 1fr; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); pointer-events: none; }
+.doc-column { pointer-events: auto; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--line); padding: 16px 18px 16px 22px; background: linear-gradient(90deg, rgba(14, 18, 16, 0.90) 0%, rgba(14, 18, 16, 0.56) 72%, rgba(14, 18, 16, 0.0) 100%); }
+.game-title { font-family: "Special Elite", Georgia, serif; font-weight: 400; font-size: clamp(32px, 6vw, 54px); letter-spacing: 0.08em; line-height: 1.05; }
+.game-sub { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.nav-list { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; }
+.nav-btn { appearance: none; background: rgba(17, 20, 18, 0.45); border: none; border-bottom: 1px solid transparent; color: var(--muted); text-align: left; cursor: pointer; padding: 11px 10px 11px 6px; width: fit-content; min-width: 230px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: 0.1em; text-transform: uppercase; transition: color 200ms ease, padding-left 200ms ease, border-color 200ms ease; }
+.nav-btn .idx { opacity: 0.5; margin-right: 10px; }
+.nav-btn.primary { color: var(--ink); border-left: 2px solid var(--green); padding-left: 12px; }
+.nav-btn:hover, .nav-btn:focus-visible, .nav-btn:active { color: var(--ink); border-bottom-color: var(--ink); padding-left: 14px; outline: none; }
+.drawer { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); width: min(460px, calc(100vw - 32px)); max-height: 84vh; overflow-y: auto; background: var(--panel-bg); border: 1px solid var(--line); padding: 22px; z-index: 45; }
+.drawer h2 { font-family: "Special Elite", Georgia, serif; font-weight: 400; font-size: 20px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(200, 209, 194, 0.12); font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+.setting-row input[type="range"] { width: 120px; }
+.setting-row select { background: #141916; color: var(--ink); border: 1px solid var(--line); padding: 4px 6px; font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+.drawer-actions { margin-top: 16px; }
+.hud { position: fixed; inset: 0; z-index: 12; pointer-events: none; }
+.look-zone { position: fixed; inset: 0; pointer-events: auto; touch-action: none; z-index: 1; }
+.hud-top { position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 4; pointer-events: none; }
+.hud-chip { pointer-events: auto; background: rgba(14, 18, 16, 0.72); color: var(--ink); border: 1px solid var(--line); padding: 6px 10px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; }
+.hud-chip.static { pointer-events: none; }
+.crosshair { position: fixed; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(200, 209, 194, 0.78); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65); z-index: 3; pointer-events: none; }
+.target-prompt { position: fixed; top: calc(50% + 18px); left: 50%; transform: translateX(-50%); background: rgba(12, 16, 14, 0.84); border: 1px solid var(--line); padding: 4px 10px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.05em; white-space: nowrap; z-index: 4; pointer-events: none; }
+.subtitle-box { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(560px, 68vw); background: rgba(12, 16, 14, 0.86); border-left: 2px solid var(--green); padding: 8px 14px; font-size: 13px; line-height: 1.45; text-align: center; z-index: 5; pointer-events: none; }
+.joy-zone { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom)); width: 118px; height: 118px; z-index: 4; pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; }
+.joy-base { width: 102px; height: 102px; border-radius: 50%; border: 1.5px solid rgba(200, 209, 194, 0.36); background: rgba(15, 20, 17, 0.45); position: relative; }
+.joy-knob { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(200, 209, 194, 0.6); background: rgba(39, 64, 50, 0.78); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.action-cluster { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; z-index: 4; pointer-events: none; }
+.act-btn { pointer-events: auto; min-width: 86px; padding: 12px 14px; background: rgba(15, 20, 17, 0.74); color: var(--ink); border: 1px solid rgba(200, 209, 194, 0.4); font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: 0.08em; cursor: pointer; touch-action: manipulation; }
+.act-btn.active { background: rgba(39, 64, 50, 0.85); }
+#btn-interact { background: rgba(112, 128, 102, 0.32); border-color: var(--ink); }
+@media (max-width: 720px) {
+  .menu-shell { grid-template-columns: 1fr; }
+  .doc-column { background: rgba(14, 18, 16, 0.72); border-left: none; border-top: 1px solid var(--line); padding: 16px; }
+  .subtitle-box { max-width: 86vw; bottom: 152px; font-size: 12px; }
+}
