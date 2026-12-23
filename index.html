@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111412" />
+  <title>LAMPIRAN IV — Blok B (Greybox Tahap 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Dunia 3D LAMPIRAN IV"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="fatal-error" class="screen-modal hidden" role="alert">
+    <div class="doc-card">
+      <h2>KENDALA RENDER 3D</h2>
+      <p id="fatal-error-msg">WebGL atau modul Three.js gagal dimuat.</p>
+      <p class="muted">Pastikan dibuka lewat HTTPS (GitHub Pages), koneksi aktif saat pertama kali memuat, dan akselerasi perangkat keras browser menyala.</p>
+      <button class="btn primary" onclick="location.reload()">MUAT ULANG</button>
+    </div>
+  </div>
+  <section id="panel-warning" class="screen-modal" aria-label="Peringatan Konten dan Keamanan">
+    <div class="doc-card">
+      <div class="meta-line">NO. ARSIP: 014/BAST-RC/XI/1998 &nbsp;|&nbsp; KALIBRASI AWAL</div>
+      <h1>PERINGATAN &amp; KEAMANAN</h1>
+      <p>Karya ini adalah <strong>fiksi horor psikologis</strong> berlatar rusunawa tahun 1998. Tidak ada <em>jumpscare</em> keras, tidak mengakses kamera/mikrofon/berkas perangkat Anda, dan dapat dijeda kapan saja.</p>
+      <div class="check-list">
+        <label><input type="checkbox" id="warn-static" /> Mode Pencahayaan Statis (tanpa kedipan/redup)</label>
+        <label><input type="checkbox" id="warn-safe-audio" /> Mode Audio Tanpa Disonansi (matikan dengung 100 Hz)</label>
+        <label><input type="checkbox" id="warn-break" checked /> Pengingat istirahat tiap 45 menit</label>
+      </div>
+      <p class="safety-note">Layanan pertolongan pertama psikologis resmi &amp; gratis Kemenkes RI: <strong>119 ext. 8</strong> / <strong>www.healing119.id</strong></p>
+      <button class="btn primary" id="btn-enter-menu">MASUK KE BERKAS</button>
+    </div>
+  </section>
+  <main id="main-menu" class="menu-shell hidden" aria-label="Menu Utama LAMPIRAN IV">
+    <section class="doc-column">
+      <div class="meta-line">NO. ARSIP: 014/BAST-RC/XI/1998<br />RUSUNAWA CENDANA BLOK B / 3-04<br /><span class="stamp">TAHAP 1 — GREYBOX</span></div>
+      <div class="title-block">
+        <h1 class="game-title">LAMPIRAN IV</h1>
+        <p class="game-sub">Berita Acara Serah Terima Unit Hunian</p>
+        <nav class="nav-list">
+          <button class="nav-btn primary" id="btn-play"><span class="idx">01</span>Mulai Inspeksi</button>
+          <button class="nav-btn" id="btn-settings"><span class="idx">02</span>Pengaturan</button>
+          <button class="nav-btn" id="btn-about"><span class="idx">03</span>Tentang Pengembang</button>
+        </nav>
+      </div>
+      <div class="meta-line" id="menu-footer">STATUS: LOOP 04 &nbsp;|&nbsp; PUKUL 21.03 WIB<br />Lobi → Tangga 18 Anak Tangga → Koridor Lt. 3 → Unit 3-04</div>
+    </section>
+  </main>
+  <aside class="drawer hidden" id="panel-settings" role="dialog" aria-modal="true" aria-label="Pengaturan">
+    <h2>PENGATURAN TEKNIS</h2>
+    <div class="setting-row"><label for="opt-static">Pencahayaan Statis</label><input type="checkbox" id="opt-static" /></div>
+    <div class="setting-row"><label for="opt-safe-audio">Audio Tanpa Disonansi (Matikan 100 Hz)</label><input type="checkbox" id="opt-safe-audio" /></div>
+    <div class="setting-row"><label for="opt-headbob">Goyangan Kamera (Head Bob)</label><input type="checkbox" id="opt-headbob" checked /></div>
+    <div class="setting-row"><label for="opt-master">Volume Master</label><input type="range" id="opt-master" min="0" max="1" step="0.05" value="0.75" /></div>
+    <div class="setting-row"><label for="opt-sens">Sensitivitas Tengok</label><input type="range" id="opt-sens" min="0.5" max="2.5" step="0.1" value="1.2" /></div>
+    <div class="setting-row"><label for="opt-quality">Kualitas Render</label><select id="opt-quality"><option value="low">Hemat (HP Ringan)</option><option value="med" selected>Standar</option><option value="high">Tajam</option></select></div>
+    <div class="drawer-actions"><button class="btn primary" data-close="panel-settings">SIMPAN &amp; TUTUP</button></div>
+  </aside>
+  <aside class="drawer hidden" id="panel-about" role="dialog" aria-modal="true" aria-label="Tentang Pengembang">
+    <h2>TENTANG PENGEMBANG</h2>
+    <p class="small"><strong>LAMPIRAN IV (Vertical Slice Greybox)</strong> — Proyek horor psikologis 3D berbasis web (HTML, CSS, JavaScript + Three.js) untuk browser Android dan desktop.</p>
+    <p class="small muted">Seluruh peristiwa, nomor surat, dan lokasi adalah karya fiksi. Gim ini tidak mengumpulkan data pribadi, tidak mengakses kamera/mikrofon, dan tidak menampilkan peringatan palsu sistem operasi.</p>
+    <p class="small muted">Tipografi: Special Elite, IBM Plex Mono, Courier Prime (Google Fonts). Audio Tahap 1 disintesis langsung via Web Audio API.</p>
+    <p class="safety-note">Dukungan krisis psikologis resmi Kemenkes RI: <strong>119 ext. 8</strong> / <strong>www.healing119.id</strong></p>
+    <div class="drawer-actions"><button class="btn" data-close="panel-about">TUTUP</button></div>
+  </aside>
+  <div id="hud" class="hud hidden" aria-hidden="true">
+    <div id="look-zone" class="look-zone"></div>
+    <div class="hud-top">
+      <button id="btn-pause" class="hud-chip" aria-label="Jeda">[JEDA]</button>
+      <div id="zone-badge" class="hud-chip static">LT. 1 — LOBI &nbsp;|&nbsp; 21.03</div>
+    </div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div id="target-prompt" class="target-prompt hidden"></div>
+    <div id="subtitle-box" class="subtitle-box hidden" role="status" aria-live="polite"></div>
+    <div id="joy-zone" class="joy-zone" aria-label="Kontrol Jalan"><div class="joy-base"><div id="joy-knob" class="joy-knob"></div></div></div>
+    <div class="action-cluster"><button id="btn-interact" class="act-btn hidden">PERIKSA</button><button id="btn-flash" class="act-btn active">SENTER</button></div>
+  </div>
+  <div id="modal-doc" class="screen-modal hidden" role="dialog" aria-modal="true">
+    <div class="doc-card doc-paper"><div id="doc-meta" class="meta-line">ARSIP</div><h2 id="doc-title">JUDUL DOKUMEN</h2><div id="doc-body" class="doc-body"></div><button id="btn-close-doc" class="btn primary">TUTUP [TAP]</button></div>
+  </div>
+  <div id="panel-pause" class="screen-modal hidden" role="dialog" aria-modal="true" aria-label="Jeda dan Jangkar Realitas">
+    <div class="doc-card">
+      <div class="meta-line">BERKAS DIJEDA — JANGKAR REALITAS</div><h2>ISTIRAHAT SEBENTAR</h2>
+      <p>Anda sedang memainkan gim fiksi <strong>LAMPIRAN IV</strong> di browser. Tarik napas perlahan, pastikan pencahayaan ruangan sekitar nyaman, dan lanjutkan bila sudah siap.</p>
+      <p class="safety-note">Butuh dukungan? Layanan Kemenkes RI: <strong>119 ext. 8</strong> / <strong>www.healing119.id</strong></p>
+      <div class="btn-stack"><button id="btn-resume" class="btn primary">LANJUTKAN</button><button id="btn-pause-settings" class="btn">PENGATURAN</button><button id="btn-back-menu" class="btn">KEMBALI KE MENU UTAMA</button></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
