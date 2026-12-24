@@ -1,5 +1,9 @@
 // Prologue runtime loader. The chapter bundle is isolated so later chapters can have their own runtime.
-const partPaths = [1, 2, 3, 4].map((n) => new URL(`./chapters/prologue/runtime.part-${String(n).padStart(2, "0")}.txt`, import.meta.url));
+import part01 from "./chapters/prologue/runtime.part-01.js";
+import part02 from "./chapters/prologue/runtime.part-02.js";
+import part03 from "./chapters/prologue/runtime.part-03.js";
+import part04 from "./chapters/prologue/runtime.part-04.js";
+const packedParts = [part01, part02, part03, part04];
 const HOTFIXES = [
   ["stairDoor.visible = false; playClick(210, 0.16, 0.12);", "stairDoor.visible = false; const doorIndex = interactables.indexOf(stairDoor); if (doorIndex >= 0) interactables.splice(doorIndex, 1); playClick(210, 0.16, 0.12);"],
   ["state.foundKey4 = true; writeSave({ foundKey4: true }); playStaticBurst(0.5);", "state.foundKey4 = true; writeSave({ foundKey4: true }); voidKey.visible = true; playStaticBurst(0.5);"],
@@ -13,10 +17,7 @@ const HOTFIXES = [
 
 async function bootPrologue() {
   if (!("DecompressionStream" in window)) throw new Error("Browser WebView belum mendukung pemuatan aset terkompresi.");
-  const responses = await Promise.all(partPaths.map((url) => fetch(url)));
-  const failed = responses.find((response) => !response.ok);
-  if (failed) throw new Error(`Berkas runtime Prologue gagal dimuat (HTTP ${failed.status}).`);
-  const packed = (await Promise.all(responses.map((response) => response.text()))).join("").trim();
+  const packed = packedParts.join("").trim();
   const binary = atob(packed);
   const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
   let source = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
