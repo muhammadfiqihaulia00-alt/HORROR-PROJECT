@@ -1,41 +1,15 @@
 {
+  "chapterId": "prologue",
+  "chapterNumber": 0,
   "chapter": "Prologue",
-  "note": "Voice assets used by src/dialogue-audio.js. Place the seven MP3 files in this directory.",
+  "assetRoot": "public/audio/vo/",
   "assets": [
-    {
-      "id": "DLG_PRO_01A",
-      "speaker": "Nadia",
-      "file": "dlg_pro_01a.mp3"
-    },
-    {
-      "id": "DLG_PRO_01B",
-      "speaker": "Nadia",
-      "file": "dlg_pro_01b.mp3"
-    },
-    {
-      "id": "DLG_PRO_02",
-      "speaker": "Raka",
-      "file": "dlg_pro_02.mp3"
-    },
-    {
-      "id": "DLG_PRO_03A",
-      "speaker": "Pak Hendra",
-      "file": "dlg_pro_03a.mp3"
-    },
-    {
-      "id": "DLG_PRO_03B",
-      "speaker": "Pak Hendra",
-      "file": "dlg_pro_03b.mp3"
-    },
-    {
-      "id": "DLG_PRO_04A",
-      "speaker": "Raka",
-      "file": "dlg_pro_04a.mp3"
-    },
-    {
-      "id": "DLG_PRO_04B",
-      "speaker": "Raka",
-      "file": "dlg_pro_04b.mp3"
-    }
+    { "id": "DLG_PRO_01A", "speaker": "Nadia", "file": "dlg_pro_01a.mp3" },
+    { "id": "DLG_PRO_01B", "speaker": "Nadia", "file": "dlg_pro_01b.mp3" },
+    { "id": "DLG_PRO_02", "speaker": "Raka", "file": "dlg_pro_02.mp3" },
+    { "id": "DLG_PRO_03A", "speaker": "Pak Hendra", "file": "dlg_pro_03a.mp3" },
+    { "id": "DLG_PRO_03B", "speaker": "Pak Hendra", "file": "dlg_pro_03b.mp3" },
+    { "id": "DLG_PRO_04A", "speaker": "Raka", "file": "dlg_pro_04a.mp3" },
+    { "id": "DLG_PRO_04B", "speaker": "Raka", "file": "dlg_pro_04b.mp3" }
   ]
 }
