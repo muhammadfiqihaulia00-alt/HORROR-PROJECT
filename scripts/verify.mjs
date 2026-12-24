@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { spawnSync } from "node:child_process";
+import { runtimePatches } from "../src/chapters/prologue/runtime-patches.js";
 
 const loader = readFileSync("src/main.js", "utf8");
 for (let i = 1; i <= 4; i++) {
@@ -8,6 +9,8 @@ for (let i = 1; i <= 4; i++) {
     throw new Error(`Prologue runtime loader is missing segment ${i}/4`);
   }
 }
+if (!loader.includes("runtimePatches")) throw new Error("Prologue runtime patch module is not connected.");
+
 const parts = [];
 for (let i = 1; i <= 4; i++) {
   const path = `src/chapters/prologue/runtime.part-${String(i).padStart(2, "0")}.js`;
@@ -18,19 +21,8 @@ for (let i = 1; i <= 4; i++) {
   parts.push(match[1]);
 }
 let gameplay = gunzipSync(Buffer.from(parts.join(""), "base64")).toString("utf8");
-
-const hotfixes = [
-  ["stairDoor.visible = false; playClick(210, 0.16, 0.12);", "stairDoor.visible = false; const doorIndex = interactables.indexOf(stairDoor); if (doorIndex >= 0) interactables.splice(doorIndex, 1); playClick(210, 0.16, 0.12);"],
-  ["state.foundKey4 = true; writeSave({ foundKey4: true }); playStaticBurst(0.5);", "state.foundKey4 = true; writeSave({ foundKey4: true }); voidKey.visible = true; playStaticBurst(0.5);"],
-  ["buDini.position.set(22.65, 7.2, -16.2); buDini.rotation.y = -0.22; scene.add(buDini);", "buDini.position.set(22.65, 7.2, -16.2); buDini.rotation.y = -0.22; buDini.visible = false; scene.add(buDini);"],
-  ["const teaTray = addBox(22.9, 8.05, -16.0, 0.55, 0.035, 0.34, matMetal, { collide: false });", "const teaTray = addBox(22.9, 8.05, -16.0, 0.55, 0.035, 0.34, matMetal, { collide: false }); teaTray.visible = false;"],
-  ["teaCup.position.set(22.88, 8.14, -16.0); scene.add(teaCup);", "teaCup.position.set(22.88, 8.14, -16.0); teaCup.visible = false; scene.add(teaCup);"],
-  ["voidKey.position.set(12.95, 4.4, -12.55); voidKey.rotation.x = Math.PI / 2; scene.add(voidKey);", "voidKey.position.set(12.95, 4.4, -12.55); voidKey.rotation.x = Math.PI / 2; voidKey.visible = false; scene.add(voidKey);"],
-  ["if (x > 16.5 && curY > 5.5) return 7.2;", "if (x > 16.5 && state.inspectedTape && state.foundBastB && state.foundKey4 && state.foundReceipt) return 7.2;"],
-  ["if (seq.code === 'C') { buDini.rotation.y =", "if (seq.code === 'C') { buDini.visible = true; teaTray.visible = true; teaCup.visible = true; buDini.rotation.y ="]
-];
-for (const [before, after] of hotfixes) {
-  if (!gameplay.includes(before)) throw new Error("A required Prologue runtime hotfix no longer matches the source.");
+for (const [before, after] of runtimePatches) {
+  if (!gameplay.includes(before)) throw new Error("A Prologue patch point no longer matches: " + before.slice(0, 90));
   gameplay = gameplay.replace(before, after);
 }
 
@@ -53,5 +45,5 @@ const referenced = new Set([...gameplay.matchAll(/getElementById\\(['"]([^'"]+)[
 const missing = [...referenced].filter((id) => !ids.has(id));
 if (missing.length) throw new Error("Gameplay references missing HTML IDs: " + missing.join(", "));
 
-console.log("PASS: Prologue bundle segments decompress and parse as an ES module.");
+console.log("PASS: Prologue runtime bundle decompresses, all chapter patches apply, and gameplay parses as an ES module.");
 console.log("PASS: required project files and " + referenced.size + " HTML element references are present.");
