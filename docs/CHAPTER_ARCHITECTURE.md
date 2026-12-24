@@ -6,7 +6,9 @@ The game shell is shared; story content is chapter-scoped. The current playable 
 
 - `src/core/ChapterRegistry.js`: shared registry for chapter metadata.
 - `src/core/AudioManager.js`: shared voice playback and master-volume control.
-- `src/chapter-bootstrap.js`: single registration point for chapter modules.
+- `src/core/SaveManager.js`: namespaced save/load/reset shared across chapters.
+- `src/core/DialogueQueue.js`: timed dialogue/subtitle queue shared across chapters.
+- `src/chapter-bootstrap.js`: single registration point for chapter modules and shared services.
 - `src/chapters/prologue/chapter.js`: Prologue metadata and its dialogue-to-subtitle map.
 - `src/dialogue-audio.js`: adapter between the existing subtitle HUD and the shared audio manager.
 - `public/audio/vo/`: voice files and Prologue voice manifest.
