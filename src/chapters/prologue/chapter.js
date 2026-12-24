@@ -5,7 +5,7 @@ export const prologueChapter = Object.freeze({
   chapterNumber: 0,
   title: "Prologue",
   status: "active",
-  runtime: "./src/chapters/prologue/runtime.bundle.js",
+  runtime: "./src/main.js",
   sections: ["opening-cinematic", "act-0-lobby-stairwell", "act-1-floor-3-unit-304", "act-2-bast-loop-2", "act-3-floor-4", "ending-a", "ending-b", "ending-c"],
   endings: ["A", "B", "C"],
   assetRoots: { voice: "public/audio/vo/", sfx: "public/audio/sfx/", models: "public/models/prologue/" },
