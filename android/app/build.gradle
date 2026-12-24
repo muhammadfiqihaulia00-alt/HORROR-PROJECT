@@ -7,11 +7,13 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.fiqih.lampiraniv'
+        // Keep the voice-enabled Prologue installable alongside the existing
+        // app so Android does not reject it due to a different debug signature.
+        applicationId 'com.fiqih.lampiraniv.voices'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '0.1.1-voices'
     }
 }
 
