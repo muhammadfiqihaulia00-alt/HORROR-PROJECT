@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#111412" />
-  <title>LAMPIRAN IV — Blok B (Greybox Tahap 1)</title>
+  <title>LAMPIRAN IV — Prologue</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet" />
@@ -44,19 +44,25 @@
   </section>
   <main id="main-menu" class="menu-shell hidden" aria-label="Menu Utama LAMPIRAN IV">
     <section class="doc-column">
-      <div class="meta-line">NO. ARSIP: 014/BAST-RC/XI/1998<br />RUSUNAWA CENDANA BLOK B / 3-04<br /><span class="stamp">TAHAP 1 — GREYBOX</span></div>
+      <div class="meta-line">NO. ARSIP: 014/BAST-RC/XI/1998<br />RUSUNAWA CENDANA BLOK B / 3-04<br /><span class="stamp" id="menu-stamp">CHAPTER 0 — PROLOGUE</span></div>
       <div class="title-block">
         <h1 class="game-title">LAMPIRAN IV</h1>
         <p class="game-sub">Berita Acara Serah Terima Unit Hunian</p>
         <nav class="nav-list">
           <button class="nav-btn primary" id="btn-play"><span class="idx">01</span>Mulai Inspeksi</button>
-          <button class="nav-btn" id="btn-settings"><span class="idx">02</span>Pengaturan</button>
-          <button class="nav-btn" id="btn-about"><span class="idx">03</span>Tentang Pengembang</button>
+          <button class="nav-btn" id="btn-continue" hidden><span class="idx">02</span>Lanjutkan Berkas</button>
+          <button class="nav-btn" id="btn-settings"><span class="idx">03</span>Pengaturan</button>
+          <button class="nav-btn" id="btn-about"><span class="idx">04</span>Tentang Pengembang</button>
         </nav>
       </div>
       <div class="meta-line" id="menu-footer">STATUS: LOOP 04 &nbsp;|&nbsp; PUKUL 21.03 WIB<br />Lobi → Tangga 18 Anak Tangga → Koridor Lt. 3 → Unit 3-04</div>
     </section>
   </main>
+
+  <div id="prologue-overlay" class="prologue-overlay hidden" aria-live="polite">
+    <div class="prologue-top"><span id="prologue-shot-label" class="hud-chip static">SHOT 1/5 — 20.47 WIB</span><button id="btn-skip-prologue" class="hud-chip">[SPASI / TAP] LEWATI</button></div>
+    <div id="prologue-caption" class="prologue-caption"></div>
+  </div>
   <aside class="drawer hidden" id="panel-settings" role="dialog" aria-modal="true" aria-label="Pengaturan">
     <h2>PENGATURAN TEKNIS</h2>
     <div class="setting-row"><label for="opt-static">Pencahayaan Statis</label><input type="checkbox" id="opt-static" /></div>
@@ -65,7 +71,7 @@
     <div class="setting-row"><label for="opt-master">Volume Master</label><input type="range" id="opt-master" min="0" max="1" step="0.05" value="0.75" /></div>
     <div class="setting-row"><label for="opt-sens">Sensitivitas Tengok</label><input type="range" id="opt-sens" min="0.5" max="2.5" step="0.1" value="1.2" /></div>
     <div class="setting-row"><label for="opt-quality">Kualitas Render</label><select id="opt-quality"><option value="low">Hemat (HP Ringan)</option><option value="med" selected>Standar</option><option value="high">Tajam</option></select></div>
-    <div class="drawer-actions"><button class="btn primary" data-close="panel-settings">SIMPAN &amp; TUTUP</button></div>
+    <div class="drawer-actions btn-row"><button class="btn primary" data-close="panel-settings">SIMPAN &amp; TUTUP</button><button class="btn danger" id="btn-reset-save">RESET PROGRES</button></div>
   </aside>
   <aside class="drawer hidden" id="panel-about" role="dialog" aria-modal="true" aria-label="Tentang Pengembang">
     <h2>TENTANG PENGEMBANG</h2>
@@ -90,6 +96,12 @@
   <div id="modal-doc" class="screen-modal hidden" role="dialog" aria-modal="true">
     <div class="doc-card doc-paper"><div id="doc-meta" class="meta-line">ARSIP</div><h2 id="doc-title">JUDUL DOKUMEN</h2><div id="doc-body" class="doc-body"></div><button id="btn-close-doc" class="btn primary">TUTUP [TAP]</button></div>
   </div>
+
+  <div id="modal-choices" class="screen-modal hidden" role="dialog" aria-modal="true" aria-label="3 Pilihan Akhir">
+    <div class="doc-card"><div class="meta-line">BABAK III — MEJA BESI LANTAI 4 (TANPA BATAS WAKTU)</div><h2>PILIH KEPUTUSAN AKHIR</h2><p class="small muted">Di kiri bawah terdengar suara tiruan Nadia dari saluran pipa. Di balik pintu koridor, Bu Dini mengetuk pelan membawa teh hangat. Kuitansi air Nadia ada di tanganmu.</p><div class="btn-stack"><button id="choice-a" class="btn">1. Tandatangani BAST Versi C (Pulpen Biru) → Ending A</button><button id="choice-b" class="btn">2. Buang Kunci 3B/VOID ke Tabung Sampah → Ending B</button><button id="choice-c" class="btn primary">3. Tolak, Simpan Kuitansi &amp; Buka Pintu Luar → Ending C</button><button id="choice-cancel" class="btn muted">Kembali Menengok Ruangan</button></div></div>
+  </div>
+  <div id="modal-confirm-ending" class="screen-modal hidden" role="dialog" aria-modal="true" aria-label="Konfirmasi Ending"><div class="doc-card"><div class="meta-line">ARSIP AKHIR — KONFIRMASI PILIHAN</div><h2 id="confirm-ending-title">KONFIRMASI ENDING</h2><p id="confirm-ending-body" class="doc-body">Pilihan ini akan mengunci hasil akhir. Apakah kamu yakin?</p><div class="btn-row"><button id="btn-confirm-ending" class="btn primary">YA, LANJUTKAN</button><button id="btn-cancel-ending" class="btn">BATAL</button></div></div></div>
+  <div id="modal-ending" class="screen-modal hidden" role="dialog" aria-modal="true" aria-label="Penutup"><div class="doc-card"><div id="ending-code" class="meta-line">ENDING</div><h2 id="ending-title">JUDUL ENDING</h2><div id="ending-body" class="doc-body"></div><p class="safety-note">Layanan dukungan psikologis resmi Kemenkes RI: <strong>119 ext. 8</strong> / <strong>www.healing119.id</strong></p><button id="btn-ending-menu" class="btn primary">KEMBALI KE MENU UTAMA</button></div></div>
   <div id="panel-pause" class="screen-modal hidden" role="dialog" aria-modal="true" aria-label="Jeda dan Jangkar Realitas">
     <div class="doc-card">
       <div class="meta-line">BERKAS DIJEDA — JANGKAR REALITAS</div><h2>ISTIRAHAT SEBENTAR</h2>
@@ -100,6 +112,5 @@
   </div>
   <script type="module" src="./src/chapter-bootstrap.js"></script>
   <script type="module" src="./src/main.js"></script>
-  <script type="module" src="./src/dialogue-audio.js"></script>
 </body>
 </html>
