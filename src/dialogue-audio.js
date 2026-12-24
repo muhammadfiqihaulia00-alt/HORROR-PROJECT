@@ -15,10 +15,16 @@ function playForSubtitle(value) {
   const text = normalize(value);
   if (!text) {
     lastLineId = "";
+    audioManager.stopVoice();
     return;
   }
   const line = prologueChapter.dialogue.find(item => text.includes(normalize(item.match)));
-  if (!line || line.id === lastLineId) return;
+  if (!line) {
+    audioManager.stopVoice();
+    lastLineId = "";
+    return;
+  }
+  if (line.id === lastLineId) return;
   lastLineId = line.id;
   audioManager.playVoice(new URL(line.file, voiceRoot).href);
 }
