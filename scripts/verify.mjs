@@ -21,7 +21,11 @@ for (let i = 1; i <= 4; i++) {
   parts.push(match[1]);
 }
 let gameplay = gunzipSync(Buffer.from(parts.join(""), "base64")).toString("utf8");
-if (!Array.isArray(runtimePatches)) throw new Error("runtimePatches export is not an array: " + typeof runtimePatches);\nfor (let patchIndex = 0; patchIndex < runtimePatches.length; patchIndex++) {\n  const pair = runtimePatches[patchIndex];\n  if (!Array.isArray(pair) || pair.length !== 2) throw new Error("Invalid Prologue patch pair at index " + patchIndex);\n  const [before, after] = pair;
+if (!Array.isArray(runtimePatches)) throw new Error("runtimePatches export is not an array: " + typeof runtimePatches);
+for (let patchIndex = 0; patchIndex < runtimePatches.length; patchIndex++) {
+  const pair = runtimePatches[patchIndex];
+  if (!Array.isArray(pair) || pair.length !== 2) throw new Error("Invalid Prologue patch pair at index " + patchIndex);
+  const [before, after] = pair;
   if (!gameplay.includes(before)) throw new Error("A Prologue patch point no longer matches: " + before.slice(0, 90));
   gameplay = gameplay.replace(before, after);
 }
