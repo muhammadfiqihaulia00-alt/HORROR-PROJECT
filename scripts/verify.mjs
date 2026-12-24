@@ -35,7 +35,7 @@ if (syntax.status !== 0) {
   process.exit(syntax.status || 1);
 }
 
-for (const path of ["index.html", "src/style.css", "docs/LAMPIRAN-IV-Produksi.html", "docs/PROLOGUE_COMPLETION_CHECKLIST.md", "src/core/ChapterRegistry.js", "src/core/AudioManager.js"]) {
+for (const path of ["index.html", "src/style.css", "docs/LAMPIRAN-IV-Produksi.html", "docs/PROLOGUE_COMPLETION_CHECKLIST.md", "src/core/ChapterRegistry.js", "src/core/AudioManager.js", "src/core/SaveManager.js", "src/core/DialogueQueue.js"]) {
   if (!existsSync(path)) throw new Error("Missing required project file: " + path);
 }
 
