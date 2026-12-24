@@ -76,3 +76,5 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg-v
 #modal-ending{z-index:55}
 #modal-choices{z-index:50}
 @media(max-width:720px){.prologue-caption{max-width:90vw;font-size:12px}.prologue-top{align-items:flex-start}.prologue-top .hud-chip{font-size:9px}}
+
+#modal-bast-choice{z-index:52}#modal-bast-choice .doc-card{width:min(520px,100%)}
